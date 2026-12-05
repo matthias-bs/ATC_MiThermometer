@@ -63,7 +63,6 @@ jobs:
           |
           ps -p "$$"
           arduino-cli lib install NimBLE-Arduino@2.6.0
-          arduino-cli lib install ATC_MiThermometer
 
       - name: Install platform
         if: ${{ env.run-build == 'true' }}
@@ -88,7 +87,7 @@ jobs:
             else
               # build sketch
               echo -e "\n\033[1;33mBuilding ${example##*/} ... \033[0m";
-              arduino-cli compile --libraries /home/runner/work/BresserWeatherSensorReceiver --fqbn ${{ matrix.board }}${{ steps.prep.outputs.options }} $example --warnings=${{ steps.prep.outputs.warnings }}
+              arduino-cli compile --library "$GITHUB_WORKSPACE" --fqbn ${{ matrix.board }}${{ steps.prep.outputs.options }} $example --warnings=${{ steps.prep.outputs.warnings }}
               if [ $? -ne 0 ]; then
                 echo -e "\033[1;31m${example##*/} build FAILED\033[0m\n";
                 exit 1;
